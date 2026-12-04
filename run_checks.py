@@ -1,7 +1,7 @@
-"""Запускает SQL-проверки на выгрузках из data/ и формирует реестр исключений.
+"""Запускает SQL-проверки на выгрузках из data/ и формирует реестр отклонений.
 
 Загрузка идет во временную базу SQLite в памяти, поэтому исходные файлы не меняются.
-Результат: exceptions_register.csv (идентификатор, проверка, объект, описание, серьезность, статус).
+Результат: deviations_register.csv (идентификатор, проверка, объект, описание, серьезность, статус).
 Повторный запуск на тех же данных дает тот же реестр.
 """
 import csv
@@ -48,7 +48,7 @@ def run_all(con, sql_dir=ROOT / "sql", as_of=AS_OF):
     return register
 
 
-def write_register(register, path=ROOT / "exceptions_register.csv"):
+def write_register(register, path=ROOT / "deviations_register.csv"):
     fields = ["id", "check", "object", "description", "severity", "status"]
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -72,7 +72,7 @@ def main():
         by_check[r["check"]] = by_check.get(r["check"], 0) + 1
     for check, n in by_check.items():
         print(f"{check}: {n}")
-    print(f"Всего исключений: {len(register)}. Реестр: exceptions_register.csv")
+    print(f"Всего отклонений: {len(register)}. Реестр: deviations_register.csv")
     return 0
 
 

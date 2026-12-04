@@ -22,7 +22,7 @@ class ChecksTests(unittest.TestCase):
     def count(self, check):
         return sum(1 for r in self.register if r["check"] == check)
 
-    def test_each_check_finds_planted_exceptions(self):
+    def test_each_check_finds_planted_deviations(self):
         for check, expected in gen_data.PLANTED.items():
             with self.subTest(check=check):
                 self.assertEqual(self.count(check), expected)
