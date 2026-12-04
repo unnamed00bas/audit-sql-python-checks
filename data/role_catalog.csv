@@ -1,0 +1,7 @@
+role,description,approval_limit
+PAYMENT_CREATOR,Создание платежа,0
+PAYMENT_APPROVER_L1,Согласование платежа до 500 000,500000
+PAYMENT_APPROVER_L2,Согласование платежа до 3 000 000,3000000
+VENDOR_EDITOR,Создание и изменение контрагента,0
+VIEWER,Просмотр отчетов,0
+DB_ADMIN,Администрирование базы данных,0

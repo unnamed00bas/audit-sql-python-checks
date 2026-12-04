@@ -1,0 +1,7 @@
+role_a,role_b,reason
+VENDOR_EDITOR,PAYMENT_APPROVER_L1,Создание контрагента и согласование платежа ему
+VENDOR_EDITOR,PAYMENT_APPROVER_L2,Создание контрагента и согласование платежа ему
+PAYMENT_CREATOR,PAYMENT_APPROVER_L1,Создание и согласование одного платежа
+PAYMENT_CREATOR,PAYMENT_APPROVER_L2,Создание и согласование одного платежа
+DB_ADMIN,PAYMENT_APPROVER_L1,Администратор БД согласует платежи
+DB_ADMIN,PAYMENT_APPROVER_L2,Администратор БД согласует платежи
