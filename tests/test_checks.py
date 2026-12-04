@@ -29,14 +29,15 @@ class ChecksTests(unittest.TestCase):
 
     def test_blocked_account_of_terminated_is_not_reported(self):
         objects = {r["object"] for r in self.register if r["check"].startswith("01_")}
-        self.assertNotIn("A034", objects)
+        self.assertNotIn(gen_data.KNOWN["blocked_account"], objects)
 
     def test_monthly_recurring_payments_are_not_duplicates(self):
         objects = " ".join(r["object"] for r in self.register if r["check"].startswith("03_"))
-        self.assertNotIn("V009", objects)
+        self.assertNotIn(gen_data.KNOWN["recurring_vendor"], objects)
 
     def test_severity_high_for_login_after_termination(self):
-        row = next(r for r in self.register if r["check"].startswith("01_") and r["object"] == "A032")
+        row = next(r for r in self.register
+                   if r["check"].startswith("01_") and r["object"] == gen_data.KNOWN["high_severity_account"])
         self.assertEqual(row["severity"], "Высокая")
 
     def test_rerun_gives_same_register(self):
@@ -54,11 +55,16 @@ class ChecksTests(unittest.TestCase):
             path = tmp / "payments.csv"
             with open(path, encoding="utf-8") as f:
                 rows = list(csv.reader(f))
-            rows[1][5] = "A999"
+            rows[1][5] = "A9999"
             with open(path, "w", encoding="utf-8", newline="") as f:
                 csv.writer(f).writerows(rows)
             problems = data_quality.check(run_checks.load_db(tmp))
             self.assertTrue(any("неизвестным" in p for p in problems))
+
+    def test_population_sizes_are_in_thousands(self):
+        self.assertGreaterEqual(len(list(self.con.execute("SELECT 1 FROM hr_employees"))), 4000)
+        self.assertGreaterEqual(len(list(self.con.execute("SELECT 1 FROM payments"))), 4000)
+        self.assertGreaterEqual(len(list(self.con.execute("SELECT 1 FROM app_accounts"))), 4000)
 
 
 if __name__ == "__main__":
